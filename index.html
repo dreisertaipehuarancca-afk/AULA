@@ -127,6 +127,68 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
 .sw.ic button.on { border-color: var(--ink); background: #fff3ef; }
 .cred { font-family: ui-monospace, Menlo, monospace; background: #fff; border: 1.5px dashed var(--ink); padding: 2px 8px; border-radius: 8px; font-weight: 700; }
 
+/* Menú lateral */
+.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 210px 1fr; gap: 8px; }
+.shell main { max-width: none; margin: 0; min-width: 0; }
+.side { position: sticky; top: 70px; align-self: start; display: grid; gap: 4px; padding: 22px 0 0 18px; }
+.side a { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; text-decoration: none; color: var(--ink2); font-weight: 700; transition: background .15s, color .15s; }
+.side a span { font-size: 19px; width: 24px; text-align: center; }
+.side a:hover { background: rgba(29,27,58,.06); }
+.side a.on { background: var(--ink); color: #fff; box-shadow: 0 3px 0 var(--accent); }
+.topin { max-width: 1240px; }
+/* Inicio en dos columnas */
+.dos { display: grid; grid-template-columns: 1fr 330px; gap: 20px; align-items: start; }
+.panel { position: sticky; top: 86px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 22px; padding: 18px; box-shadow: 0 4px 0 var(--ink); display: grid; gap: 12px; max-height: calc(100vh - 110px); overflow: auto; }
+.panel h2 { font-size: 19px; }
+.pg { display: grid; gap: 6px; } .pg h3 { font-size: 15px; display: flex; align-items: center; gap: 8px; } .pg p { margin: -2px 0 2px; }
+.pi { display: flex; gap: 12px; text-align: left; border: 0; background: none; padding: 8px 6px; border-radius: 12px; cursor: pointer; width: 100%; }
+.pi:hover { background: rgba(29,27,58,.05); }
+.pi .tx { display: grid; gap: 2px; min-width: 0; font-size: 13px; } .pi .tx b { font-size: 14px; line-height: 1.3; } .pi .tx span { color: var(--muted); }
+.cal { flex: none; width: 46px; height: 50px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; align-content: center; font: 800 18px 'Bricolage Grotesque'; line-height: 1; border-top: 6px solid var(--sky); }
+.cal small { font: 700 10px 'DM Sans'; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.cal.red { border-top-color: var(--bad); }
+.red-t { color: var(--bad) !important; font-weight: 700; }
+.ok-box { background: #e9f8f1; border-radius: 14px; padding: 14px; color: #13805f; }
+/* Favoritos */
+.cu { display: block; }
+.star { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); cursor: pointer; font-size: 17px; color: var(--ink2); }
+.star.on { color: #e0a000; }
+/* Unidades */
+.uns { display: grid; gap: 14px; }
+.un { background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--sh); }
+.un-h { display: flex; gap: 16px; align-items: center; padding: 16px; cursor: pointer; }
+.un-h p { margin: 4px 0 0; color: var(--ink2); font-size: 14px; }
+.un-ic { flex: none; width: 74px; height: 74px; border-radius: 16px; background: var(--c); display: grid; place-items: center; font-size: 34px; position: relative; overflow: hidden; }
+.un-ic::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.15) 0 8px, transparent 8px 16px); }
+.chev { margin-left: auto; font-size: 18px; color: var(--muted); transition: transform .2s; }
+.un.cerrada .chev { transform: rotate(180deg); }
+.un.cerrada .un-b { display: none; }
+.un-b { border-top: 1.5px solid var(--line); padding: 6px 10px 10px; display: grid; gap: 2px; }
+.ui { display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: none; padding: 11px 10px; border-radius: 12px; cursor: pointer; width: 100%; }
+.ui:hover { background: rgba(29,27,58,.05); }
+.ui .tx { flex: 1; min-width: 0; display: grid; } .ui .tx span { color: var(--muted); font-size: 12.5px; }
+.ui-i { font-size: 18px; width: 26px; text-align: center; flex: none; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: var(--bad); flex: none; box-shadow: 0 0 0 3px #ffe3e6; }
+.un-f { padding: 8px 6px 2px; border-top: 1px dashed var(--line); margin-top: 6px; }
+.chk { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 14px; cursor: pointer; }
+.chk input { width: 18px; height: 18px; accent-color: var(--ink); }
+/* Calificaciones */
+.big-p { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.notas-g { display: grid; gap: 10px; }
+.nc summary { display: flex; gap: 14px; align-items: center; cursor: pointer; list-style: none; }
+.nc summary::-webkit-details-marker { display: none; }
+.nc .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: var(--c); flex: none; }
+.nc .tx { flex: 1; display: grid; } .nc[open] summary { margin-bottom: 10px; }
+@media (max-width: 1000px) { .dos { grid-template-columns: 1fr; } .panel { position: static; max-height: none; order: -1; } }
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 30; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); grid-auto-flow: column; grid-auto-columns: 1fr; background: rgba(255,253,248,.96); backdrop-filter: blur(10px); border-top: 1.5px solid var(--line); gap: 2px; }
+  .side a { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 11px; border-radius: 12px; }
+  .side a.on { box-shadow: none; }
+  main { padding-bottom: 110px; }
+  .un-ic { width: 52px; height: 52px; font-size: 24px; }
+}
+@media print { .side, .panel { display: none !important; } .shell { display: block; } }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-weight: 700; opacity: 0; transition: .2s; z-index: 80; pointer-events: none; max-width: 90vw; }
 #toast.on { opacity: 1; transform: translateX(-50%); }
 
@@ -164,7 +226,7 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
     <div class="who"><div class="av" id="me-av"></div><div class="nm"><b id="me-nm"></b><br><span class="rol" id="me-rol"></span></div></div>
     <button class="btn sm ghost" id="salir" type="button">Salir</button>
   </div></header>
-  <main id="view"></main>
+  <div class="shell"><nav class="side" id="nav"></nav><main id="view"></main></div>
 </div>
 
 <div id="toast"></div>
@@ -269,6 +331,7 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
         $('me-rol').textContent = ME.rol === 'alumno' ? 'Alumno · ' + salon(ME.grado, ME.seccion) : ME.rol;
         $('me-av').textContent = ini(ME.nombre);
         $('me-av').style.background = ME.rol === 'director' ? 'var(--accent)' : ME.rol === 'profesor' ? 'var(--mint)' : 'var(--sky)';
+        $('nav').innerHTML = navHtml();
         $('login').classList.add('hide'); $('app').classList.remove('hide');
         return cargarCursos().then(ruta);
       });
@@ -289,48 +352,94 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
   function ruta() {
     var h = location.hash.replace(/^#\/?/, '').split('/');
     window.scrollTo(0, 0);
-    if (h[0] === 'c' && h[1]) return verCurso(+h[1], h[2] || 'tareas');
+    var sec = h[0] === 'admin' ? 'admin' : h[0] === 'notas' ? 'notas' : (h[0] === 'cursos' || h[0] === 'c' || h[0] === 't' || h[0] === 'm') ? 'cursos' : 'inicio';
+    document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === sec); });
+    if (h[0] === 'c' && h[1]) return verCurso(+h[1], h[2] || 'contenido');
     if (h[0] === 't' && h[1]) return verTarea(+h[1]);
     if (h[0] === 'm' && h[1]) return verMaterial(+h[1]);
+    if (h[0] === 'cursos') return verCursos();
+    if (h[0] === 'notas') return verCalificaciones();
     if (h[0] === 'admin' && ME.rol === 'director') return verAdmin(h[1] || 'cursos');
     return inicio();
   }
-  function cardCurso(c) {
-    return '<button class="cu" style="--c:' + esc(c.color) + '" data-go="#/c/' + c.id + '"><div class="ban"><span class="ic">' + esc(c.icono) + '</span></div>' +
-      '<div class="bd"><h3>' + esc(c.nombre) + '</h3><small>' + salon(c.grado, c.seccion) + ' · ' + esc(PROFES[c.profesor_id] || 'Sin profesor') + '</small></div></button>';
+  function navHtml() {
+    var it = [['inicio', '#/', '🏠', 'Inicio'], ['cursos', '#/cursos', '📚', 'Cursos'], ['notas', '#/notas', '📊', ME.rol === 'alumno' ? 'Mis notas' : 'Calificaciones']];
+    if (ME.rol === 'director') it.push(['admin', '#/admin', '⚙️', 'Administrar']);
+    return it.map(function (x) { return '<a href="' + x[1] + '" data-nav="' + x[0] + '"><span>' + x[2] + '</span><b>' + x[3] + '</b></a>'; }).join('');
   }
-  VIEW.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) location.hash = g.getAttribute('data-go'); });
+
+  /* ---------- favoritos (solo en este navegador) ---------- */
+  function favs() { try { return JSON.parse(localStorage.getItem('aula_fav_' + ME.id) || '[]'); } catch (e) { return []; } }
+  function toggleFav(id) { var f = favs(), i = f.indexOf(id); if (i >= 0) f.splice(i, 1); else f.push(id); try { localStorage.setItem('aula_fav_' + ME.id, JSON.stringify(f)); } catch (e) { } }
+  function cursosOrdenados() { var f = favs(); return CURSOS.slice().sort(function (a, b) { return (f.indexOf(b.id) >= 0) - (f.indexOf(a.id) >= 0); }); }
+  function cardCurso(c) {
+    var fav = favs().indexOf(c.id) >= 0;
+    return '<div class="cu" style="--c:' + esc(c.color) + '" data-go="#/c/' + c.id + '" data-q="' + esc((c.nombre + ' ' + salon(c.grado, c.seccion) + ' ' + (PROFES[c.profesor_id] || '')).toLowerCase()) + '"><div class="ban"><span class="ic">' + esc(c.icono) + '</span></div>' +
+      '<button class="star' + (fav ? ' on' : '') + '" type="button" data-fav="' + c.id + '" aria-label="Favorito">' + (fav ? '★' : '☆') + '</button>' +
+      '<div class="bd"><h3>' + esc(c.nombre) + '</h3><small>' + salon(c.grado, c.seccion) + ' · ' + esc(PROFES[c.profesor_id] || 'Sin profesor') + '</small></div></div>';
+  }
+  function listaCursos() {
+    if (!CURSOS.length) return '<div class="empty"><b>Todavía no hay cursos</b>' + (ME.rol === 'director' ? 'Créalos en «Administrar».' : 'La dirección los asignará pronto.') + '</div>';
+    return (CURSOS.length > 4 ? '<input class="in" id="q-cur" placeholder="🔎 Buscar cursos" autocomplete="off">' : '') + '<div class="cursos" id="cur-grid">' + cursosOrdenados().map(cardCurso).join('') + '</div><div class="empty hide" id="cur-none">Ningún curso coincide.</div>';
+  }
+  VIEW.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-fav]');
+    if (s) { e.stopPropagation(); toggleFav(+s.getAttribute('data-fav')); var on = favs().indexOf(+s.getAttribute('data-fav')) >= 0; s.classList.toggle('on', on); s.textContent = on ? '★' : '☆'; return; }
+    var g = e.target.closest('[data-go]'); if (g) location.hash = g.getAttribute('data-go');
+  });
+  VIEW.addEventListener('input', function (e) {
+    if (e.target.id !== 'q-cur') return;
+    var q = e.target.value.trim().toLowerCase(), n = 0;
+    document.querySelectorAll('#cur-grid .cu').forEach(function (c) { var ok = !q || c.getAttribute('data-q').indexOf(q) >= 0; c.classList.toggle('hide', !ok); if (ok) n++; });
+    $('cur-none').classList.toggle('hide', n > 0);
+  });
+  function verCursos() {
+    VIEW.innerHTML = '<div class="hello"><h1>' + (ME.rol === 'director' ? 'Todos los cursos' : 'Mis cursos') + '</h1></div><section class="sec">' + listaCursos() + '</section>';
+  }
 
   /* ---------- inicio ---------- */
   function saludo() { var h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; }
+  function diaClave(d) { d = new Date(d); return d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate(); }
   function inicio() {
     var nm = esc(ME.nombre.split(' ')[0]);
-    var top = '<div class="hello"><div><h1>' + saludo() + ', ' + nm + '</h1><p>' +
-      (ME.rol === 'alumno' ? 'Esto es lo que tienes pendiente.' : ME.rol === 'profesor' ? 'Tus cursos y lo que falta calificar.' : 'Así va el colegio hoy.') + '</p></div>' +
-      (ME.rol === 'director' ? '<button class="btn acc" data-go="#/admin">⚙️ Administrar colegio</button>' : '') + '</div>';
-    var cur = '<section class="sec"><div class="sec-h"><h2>' + (ME.rol === 'director' ? 'Todos los cursos' : 'Mis cursos') + '</h2></div>' +
-      (CURSOS.length ? '<div class="cursos">' + CURSOS.map(cardCurso).join('') + '</div>' :
-        '<div class="empty"><b>Todavía no hay cursos</b>' + (ME.rol === 'director' ? 'Créalos en «Administrar colegio».' : 'La dirección los asignará pronto.') + '</div>') + '</section>';
-    VIEW.innerHTML = top + '<section class="sec" id="pend"></section>' + cur;
-    if (!CURSOS.length) return;
-    var ids = CURSOS.map(function (c) { return c.id; });
+    VIEW.innerHTML = '<div class="hello"><div><h1>' + saludo() + ', ' + nm + '</h1><p>' +
+      (ME.rol === 'alumno' ? 'Tus cursos y lo que tienes pendiente.' : ME.rol === 'profesor' ? 'Tus cursos y lo que falta calificar.' : 'Así va el colegio hoy.') + '</p></div></div>' +
+      '<div class="dos"><section class="sec"><div class="sec-h"><h2>' + (ME.rol === 'director' ? 'Todos los cursos' : 'Mis cursos') + '</h2></div>' + listaCursos() + '</section>' +
+      '<aside class="panel" id="pend"><h2>' + (ME.rol === 'alumno' ? 'Tareas pendientes' : 'Por calificar') + '</h2><div class="muted small">Cargando…</div></aside></div>';
+    var ids = CURSOS.map(function (c) { return c.id; }), P = $('pend');
+    if (!ids.length) { P.innerHTML += ''; P.querySelector('.muted').textContent = 'Nada por ahora.'; return; }
     if (ME.rol === 'alumno') {
       Promise.all([
-        DB.from('aula_tareas').select('id,titulo,vence,curso_id,puntos').in('curso_id', ids).gte('vence', new Date(Date.now() - 7 * 864e5).toISOString()).order('vence'),
-        DB.from('aula_entregas').select('tarea_id,nota').eq('alumno_id', ME.id)
+        DB.from('aula_tareas').select('id,titulo,vence,curso_id,tardias').in('curso_id', ids).gte('vence', new Date(Date.now() - 7 * 864e5).toISOString()).order('vence'),
+        DB.from('aula_entregas').select('tarea_id').eq('alumno_id', ME.id)
       ]).then(function (rs) {
-        var hechas = {}; (rs[1].data || []).forEach(function (e) { hechas[e.tarea_id] = e; });
-        var pend = (rs[0].data || []).filter(function (t) { return !hechas[t.id]; });
-        $('pend').innerHTML = '<div class="sec-h"><h2>Pendientes</h2>' + (pend.length ? '<span class="pill sun">' + pend.length + '</span>' : '') + '</div>' +
-          (pend.length ? '<div class="list">' + pend.map(function (t) { return itTarea(t); }).join('') + '</div>' : '<div class="empty"><b>¡Estás al día! 🎉</b>No tienes tareas pendientes.</div>');
+        var hechas = {}; (rs[1].data || []).forEach(function (e) { hechas[e.tarea_id] = 1; });
+        var hoy = diaClave(Date.now()), G = { v: [], h: [], p: [] };
+        (rs[0].data || []).forEach(function (t) {
+          if (hechas[t.id]) return;
+          var k = diaClave(t.vence);
+          if (new Date(t.vence) < new Date() && k !== hoy) G.v.push(t); else if (k === hoy) G.h.push(t); else G.p.push(t);
+        });
+        var html = '<h2>Tareas pendientes</h2>';
+        if (!G.v.length && !G.h.length && !G.p.length) html += '<div class="ok-box">🎉 <b>¡Estás al día!</b><br><span class="small">No tienes tareas pendientes.</span></div>';
+        [['v', 'Vencidas', 'Solo se muestran las de los últimos 7 días'], ['h', 'Vence hoy'], ['p', 'Próximas']].forEach(function (g) {
+          if (!G[g[0]].length) return;
+          html += '<div class="pg"><h3>' + g[1] + ' <span class="pill ' + (g[0] === 'p' ? '' : 'red') + '">' + G[g[0]].length + '</span></h3>' + (g[2] ? '<p class="muted small">' + g[2] + '</p>' : '') + G[g[0]].map(function (t) { return itPanel(t); }).join('') + '</div>';
+        });
+        P.innerHTML = html;
       });
     } else {
-      DB.from('aula_tareas').select('id,titulo,vence,curso_id,aula_entregas(id,nota)').in('curso_id', ids).order('vence', { ascending: false }).limit(40).then(function (r) {
+      DB.from('aula_tareas').select('id,titulo,vence,curso_id,tardias,aula_entregas(id,nota)').in('curso_id', ids).order('vence', { ascending: false }).limit(60).then(function (r) {
         var por = (r.data || []).filter(function (t) { return (t.aula_entregas || []).some(function (e) { return e.nota == null; }); });
-        $('pend').innerHTML = por.length ? '<div class="sec-h"><h2>Por calificar</h2><span class="pill sun">' + por.length + '</span></div><div class="list">' +
-          por.map(function (t) { var n = t.aula_entregas.filter(function (e) { return e.nota == null; }).length; return itTarea(t, n + (n === 1 ? ' entrega nueva' : ' entregas nuevas')); }).join('') + '</div>' : '';
+        P.innerHTML = '<h2>Por calificar</h2>' + (por.length ? por.map(function (t) { var n = t.aula_entregas.filter(function (e) { return e.nota == null; }).length; return itPanel(t, n + (n === 1 ? ' entrega nueva' : ' entregas nuevas')); }).join('') :
+          '<div class="ok-box">✅ <b>Todo calificado</b><br><span class="small">Aquí aparecerán las entregas nuevas.</span></div>');
       });
     }
+  }
+  function itPanel(t, extra) {
+    var c = cursoDe(t.curso_id) || {}, d = new Date(t.vence), venc = d < new Date();
+    return '<button class="pi" data-go="#/t/' + t.id + '"><span class="cal' + (venc ? ' red' : '') + '"><small>' + MES[d.getMonth()] + '</small>' + d.getDate() + '</span><span class="tx"><b>' + esc(t.titulo) + '</b><span>' + esc(c.nombre || '') + '</span>' +
+      '<span class="' + (venc ? 'red-t' : '') + '">' + fecha(t.vence) + '</span>' + (extra ? '<span class="pill sun">' + esc(extra) + '</span>' : (!t.tardias ? '<span class="small muted">ⓘ Entregas tardías no permitidas</span>' : '')) + '</span></button>';
   }
   function itTarea(t, extra) {
     var c = cursoDe(t.curso_id) || {}, f = falta(t.vence);
@@ -339,63 +448,112 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
       (extra ? '<span class="pill sun">' + esc(extra) + '</span>' : '<span class="pill ' + f.c + '">' + f.t + '</span>') + '</button>';
   }
 
-  /* ---------- curso ---------- */
+  /* ---------- curso: contenido por unidades ---------- */
   function puedeEditar(c) { return ME.rol === 'director' || (ME.rol === 'profesor' && c.profesor_id === ME.id); }
+  var ICT = { texto: '📄', link: '🔗', video: '🎬', archivo: '📎' };
   function verCurso(id, tab) {
     var c = cursoDe(id); if (!c) { location.hash = '#/'; return; }
     var ed = puedeEditar(c);
-    VIEW.innerHTML = '<div class="crumbs"><a href="#/">Inicio</a> › <span>' + esc(c.nombre) + '</span></div>' +
+    VIEW.innerHTML = '<div class="crumbs"><a href="#/cursos">Cursos</a> › <span>' + esc(c.nombre) + '</span></div>' +
       '<div class="cover" style="--c:' + esc(c.color) + '"><span class="ic">' + esc(c.icono) + '</span><h1>' + esc(c.nombre) + '</h1><p>' + salon(c.grado, c.seccion) + ' · ' + esc(PROFES[c.profesor_id] || 'Sin profesor') + '</p></div>' +
-      '<div class="sec-h"><div class="tabs"><button data-go="#/c/' + id + '/tareas" class="' + (tab === 'tareas' ? 'on' : '') + '">📝 Tareas</button><button data-go="#/c/' + id + '/materiales" class="' + (tab === 'materiales' ? 'on' : '') + '">📚 Materiales</button>' +
-      (ed ? '<button data-go="#/c/' + id + '/notas" class="' + (tab === 'notas' ? 'on' : '') + '">📊 Notas</button>' : '') + '</div>' +
-      (ed && tab === 'tareas' ? '<button class="btn pri sm" id="nueva-t">+ Nueva tarea</button>' : '') +
-      (ed && tab === 'materiales' ? '<button class="btn pri sm" id="nuevo-m">+ Subir material</button>' : '') + '</div><div id="cu-body"><div class="empty">Cargando…</div></div>';
-    if ($('nueva-t')) $('nueva-t').onclick = function () { formTarea(c); };
-    if ($('nuevo-m')) $('nuevo-m').onclick = function () { formMaterial(c); };
+      '<div class="sec-h"><div class="tabs"><button data-go="#/c/' + id + '/contenido" class="' + (tab !== 'notas' ? 'on' : '') + '">📚 Contenido</button><button data-go="#/c/' + id + '/notas" class="' + (tab === 'notas' ? 'on' : '') + '">📊 ' + (ed ? 'Notas' : 'Mis notas') + '</button></div>' +
+      (ed && tab !== 'notas' ? '<button class="btn pri sm" id="nueva-u">+ Nueva unidad</button>' : '') + '</div><div id="cu-body"><div class="empty">Cargando…</div></div>';
     var body = $('cu-body');
-    if (tab === 'materiales') {
-      DB.from('aula_materiales').select('id,titulo,tipo,creado').eq('curso_id', id).order('creado', { ascending: false }).then(function (r) {
-        var L = r.data || [], ic = { texto: '📄', link: '🔗', video: '🎬', archivo: '📎' };
-        body.innerHTML = L.length ? '<div class="list">' + L.map(function (m) {
-          return '<button class="it" data-go="#/m/' + m.id + '"><span class="ico" style="--c:' + esc(c.color) + '22">' + ic[m.tipo] + '</span><span class="tx"><b>' + esc(m.titulo) + '</b><span>' + fecha(m.creado) + '</span></span></button>';
-        }).join('') + '</div>' : '<div class="empty"><b>Sin materiales todavía</b>' + (ed ? 'Sube tu primera clase: un texto, un PDF, un video o un enlace.' : 'Tu profesor los subirá aquí.') + '</div>';
-      });
-    } else if (tab === 'notas' && ed) {
-      verNotas(c, body);
-    } else {
-      var q = [DB.from('aula_tareas').select('id,titulo,vence,curso_id,puntos').eq('curso_id', id).order('vence', { ascending: false })];
-      if (ME.rol === 'alumno') q.push(DB.from('aula_entregas').select('tarea_id,nota').eq('alumno_id', ME.id));
-      Promise.all(q).then(function (rs) {
-        var L = rs[0].data || [], mis = {}; if (rs[1]) (rs[1].data || []).forEach(function (e) { mis[e.tarea_id] = e; });
-        body.innerHTML = L.length ? '<div class="list">' + L.map(function (t) {
-          if (ME.rol !== 'alumno') return itTarea(t);
-          var e = mis[t.id], f = falta(t.vence);
-          return '<button class="it" data-go="#/t/' + t.id + '"><span class="ico" style="--c:' + esc(c.color) + '22">' + (e ? '✅' : '📝') + '</span><span class="tx"><b>' + esc(t.titulo) + '</b><span>' + fecha(t.vence) + '</span></span>' +
-            (e ? (e.nota != null ? notaHtml(e.nota) : '<span class="pill ok">Entregada</span>') : '<span class="pill ' + f.c + '">' + f.t + '</span>') + '</button>';
-        }).join('') + '</div>' : '<div class="empty"><b>Sin tareas</b>' + (ed ? 'Crea la primera con «+ Nueva tarea».' : 'Por ahora no hay nada que entregar. 😎') + '</div>';
-      });
-    }
+    if ($('nueva-u')) $('nueva-u').onclick = function () { formUnidad(c); };
+    if (tab === 'notas') { if (ed) verNotas(c, body); else misNotasCurso(c, body); return; }
+    var q = [
+      DB.from('aula_unidades').select('*').eq('curso_id', id).order('orden').order('id'),
+      DB.from('aula_materiales').select('id,titulo,tipo,creado,unidad_id').eq('curso_id', id).order('creado'),
+      DB.from('aula_tareas').select('id,titulo,vence,tardias,puntos,unidad_id,creado').eq('curso_id', id).order('creado')
+    ];
+    if (ME.rol === 'alumno') q.push(DB.from('aula_vistos').select('material_id').eq('alumno_id', ME.id), DB.from('aula_entregas').select('tarea_id,nota').eq('alumno_id', ME.id));
+    Promise.all(q).then(function (rs) {
+      var U = rs[0].data || [], M = rs[1].data || [], T = rs[2].data || [], vis = {}, ent = {};
+      if (rs[3]) (rs[3].data || []).forEach(function (v) { vis[v.material_id] = 1; });
+      if (rs[4]) (rs[4].data || []).forEach(function (e) { ent[e.tarea_id] = e; });
+      function items(uid) {
+        var L = M.filter(function (m) { return (m.unidad_id || null) === uid; }).map(function (m) { return { k: 'm', o: m, f: m.creado }; })
+          .concat(T.filter(function (t) { return (t.unidad_id || null) === uid; }).map(function (t) { return { k: 't', o: t, f: t.creado }; }));
+        L.sort(function (a, b) { return a.f < b.f ? -1 : 1; });
+        return L.map(function (x) {
+          var o = x.o;
+          if (x.k === 'm') return '<button class="ui" data-go="#/m/' + o.id + '"><span class="ui-i">' + ICT[o.tipo] + '</span>' + (ME.rol === 'alumno' && !vis[o.id] ? '<i class="dot" title="Sin revisar"></i>' : '') + '<span class="tx"><b>' + esc(o.titulo) + '</b></span></button>';
+          var e = ent[o.id], f = falta(o.vence);
+          return '<button class="ui" data-go="#/t/' + o.id + '"><span class="ui-i">📝</span>' + (ME.rol === 'alumno' && !e ? '<i class="dot" title="Sin entregar"></i>' : '') + '<span class="tx"><b>' + esc(o.titulo) + '</b><span>Fecha de entrega: ' + fecha(o.vence) + (o.tardias ? '' : ' · sin entregas tardías') + '</span></span>' +
+            (ME.rol === 'alumno' ? (e ? (e.nota != null ? notaHtml(e.nota) : '<span class="pill ok">Entregada</span>') : '<span class="pill ' + f.c + '">' + f.t + '</span>') : '') + '</button>';
+        }).join('');
+      }
+      function bloque(u) {
+        var uid = u ? u.id : null, li = items(uid);
+        return '<section class="un" data-un="' + (uid || 0) + '"><div class="un-h" data-tog><span class="un-ic" style="--c:' + esc(c.color) + '">' + esc(u ? u.icono : '📌') + '</span><span class="tx"><h3>' + esc(u ? u.titulo : 'General') + '</h3>' +
+          (u && u.descripcion ? '<p>' + esc(u.descripcion) + '</p>' : '') + '</span><span class="chev">⌃</span></div><div class="un-b">' +
+          (li || '<p class="muted small" style="margin:6px 4px">' + (ed ? 'Aún no hay nada en esta unidad.' : 'Pronto habrá contenido aquí.') + '</p>') +
+          (ed ? '<div class="row un-f"><button class="btn sm" data-addm="' + (uid || '') + '">+ Material</button><button class="btn sm" data-addt="' + (uid || '') + '">+ Tarea</button>' + (u ? '<span style="flex:1"></span><button class="btn sm ghost" data-edu="' + uid + '">✏️ Editar unidad</button>' : '') + '</div>' : '') + '</div></section>';
+      }
+      var sueltos = M.some(function (m) { return !m.unidad_id; }) || T.some(function (t) { return !t.unidad_id; });
+      if (!U.length && !sueltos) {
+        body.innerHTML = '<div class="empty"><b>' + (ed ? 'Organiza tu curso por unidades' : 'Sin contenido todavía') + '</b>' + (ed ? 'Crea la primera, por ejemplo «Unidad 1 – Semana 1», y dentro sube tus materiales y tareas.' : 'Tu profesor subirá aquí las clases y tareas.') + '</div>';
+        return;
+      }
+      body.innerHTML = '<div class="uns">' + U.map(bloque).join('') + (sueltos ? bloque(null) : '') + '</div>';
+      body.onclick = function (e) {
+        var tg = e.target.closest('[data-tog]'); if (tg) { tg.parentNode.classList.toggle('cerrada'); return; }
+        var a = e.target.closest('[data-addm]'); if (a) { formMaterial(c, U, +a.getAttribute('data-addm') || null); return; }
+        var b = e.target.closest('[data-addt]'); if (b) { formTarea(c, null, U, +b.getAttribute('data-addt') || null); return; }
+        var d = e.target.closest('[data-edu]'); if (d) { formUnidad(c, U.filter(function (u) { return u.id === +d.getAttribute('data-edu'); })[0]); }
+      };
+    });
   }
-
+  var ICU = ['📘', '🧭', '🧪', '🧠', '📐', '🌱', '🎯', '💡', '🗺️', '📝', '🎨', '⚙️'];
+  function formUnidad(c, u) {
+    modal(mdHead(u ? 'Editar unidad' : 'Nueva unidad') +
+      '<label class="f">Título<input class="in" id="fu-t" maxlength="120" value="' + esc(u ? u.titulo : '') + '" placeholder="Ej. Unidad 1 – Semana 1: Fracciones"></label>' +
+      '<label class="f">Descripción (opcional)<textarea class="in" id="fu-d" maxlength="1000" style="min-height:80px" placeholder="Qué aprenderán en esta unidad">' + esc(u ? u.descripcion : '') + '</textarea></label>' +
+      '<label class="f">Ícono' + swatches(u ? u.icono : ICU[0], ICU, 'ic') + '</label>' +
+      '<div class="err" id="fu-e"></div><div class="row" style="justify-content:flex-end">' + (u ? '<button class="btn bad sm" id="fu-x" type="button">Eliminar</button><span style="flex:1"></span>' : '') + '<button class="btn" data-close type="button">Cancelar</button><button class="btn pri" id="fu-ok" type="button">' + (u ? 'Guardar' : 'Crear unidad') + '</button></div>',
+      function (m, close) {
+        swBind(m);
+        $('fu-ok').onclick = function () {
+          var t = $('fu-t').value.trim(); if (t.length < 2) { $('fu-e').textContent = 'Ponle un título.'; return; }
+          var row = { titulo: t, descripcion: $('fu-d').value.trim() || null, icono: swVal(m, 0) }, b = this; busy(b, true);
+          (u ? DB.from('aula_unidades').update(row).eq('id', u.id) : DB.from('aula_unidades').insert(Object.assign({ curso_id: c.id, orden: Date.now() % 2147483647 }, row))).then(function (r) {
+            busy(b, false); if (r.error) { $('fu-e').textContent = 'No se pudo guardar. Intenta de nuevo.'; return; }
+            close(); toast(u ? 'Unidad actualizada' : 'Unidad creada ✅'); ruta();
+          });
+        };
+        if ($('fu-x')) $('fu-x').onclick = function () {
+          if (!confirm('¿Eliminar «' + u.titulo + '»? Sus materiales y tareas pasan a «General», no se borran.')) return;
+          DB.from('aula_unidades').delete().eq('id', u.id).then(function (r) { if (r.error) { toast('No se pudo eliminar'); return; } close(); toast('Unidad eliminada'); ruta(); });
+        };
+      });
+  }
+  function selUnidad(U, sel) {
+    if (!U || !U.length) return '';
+    return '<label class="f">Unidad<select class="in" id="f-un"><option value="">General (sin unidad)</option>' + U.map(function (u) { return '<option value="' + u.id + '"' + (u.id === sel ? ' selected' : '') + '>' + esc(u.titulo) + '</option>'; }).join('') + '</select></label>';
+  }
+  function unidadesDe(c) { return DB.from('aula_unidades').select('id,titulo').eq('curso_id', c.id).order('orden').order('id').then(function (r) { return r.data || []; }); }
   function swatches(sel, list, cls) { return '<div class="sw ' + (cls || '') + '">' + list.map(function (v) { return '<button type="button" data-v="' + esc(v) + '" class="' + (v === sel ? 'on' : '') + '"' + (cls ? '' : ' style="background:' + v + '"') + '>' + (cls ? v : '') + '</button>'; }).join('') + '</div>'; }
   function swBind(root) { root.querySelectorAll('.sw').forEach(function (sw) { sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; sw.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); }); }); }
   function swVal(root, i) { var b = root.querySelectorAll('.sw')[i].querySelector('.on'); return b ? b.getAttribute('data-v') : null; }
   function localDT(d) { var p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
 
-  function formTarea(c, t) {
+
+  function formTarea(c, t, U, uid) {
+    if (!U) { unidadesDe(c).then(function (L) { formTarea(c, t, L, t ? t.unidad_id : uid); }); return; }
     var d = t ? new Date(t.vence) : new Date(Date.now() + 3 * 864e5); if (!t) d.setHours(23, 59, 0, 0);
     modal(mdHead(t ? 'Editar tarea' : 'Nueva tarea') +
-      '<label class="f">Título<input class="in" id="ft-t" maxlength="120" value="' + esc(t ? t.titulo : '') + '" placeholder="Ej. Resolver la ficha 3"></label>' +
+      '<label class="f">Título<input class="in" id="ft-t" maxlength="120" value="' + esc(t ? t.titulo : '') + '" placeholder="Ej. Resolver la ficha 3"></label>' + selUnidad(U, t ? t.unidad_id : uid) +
       '<label class="f">Instrucciones<textarea class="in" id="ft-d" maxlength="4000" placeholder="Qué deben hacer y cómo entregarlo">' + esc(t ? t.descripcion : '') + '</textarea></label>' +
       '<div class="grid2"><label class="f">Fecha límite<input class="in" id="ft-v" type="datetime-local" value="' + localDT(d) + '"></label>' +
       '<label class="f">Puntos de experiencia<input class="in" id="ft-p" type="number" min="0" max="100" value="' + (t ? t.puntos : 10) + '"></label></div>' +
+      '<label class="chk"><input type="checkbox" id="ft-l"' + (t && !t.tardias ? '' : ' checked') + '> Aceptar entregas después de la fecha límite</label>' +
       '<div class="err" id="ft-e"></div><div class="row" style="justify-content:flex-end">' + (t ? '<button class="btn bad sm" id="ft-x" type="button">Eliminar</button><span style="flex:1"></span>' : '') + '<button class="btn" data-close type="button">Cancelar</button><button class="btn pri" id="ft-ok" type="button">' + (t ? 'Guardar' : 'Publicar tarea') + '</button></div>',
       function (m, close) {
         $('ft-ok').onclick = function () {
           var ti = $('ft-t').value.trim(), v = $('ft-v').value;
           if (ti.length < 2) { $('ft-e').textContent = 'Ponle un título.'; return; }
           if (!v) { $('ft-e').textContent = 'Elige la fecha límite.'; return; }
-          var row = { titulo: ti, descripcion: $('ft-d').value.trim() || null, vence: new Date(v).toISOString(), puntos: Math.max(0, Math.min(100, +$('ft-p').value || 0)) };
+          var row = { titulo: ti, descripcion: $('ft-d').value.trim() || null, vence: new Date(v).toISOString(), puntos: Math.max(0, Math.min(100, +$('ft-p').value || 0)), tardias: $('ft-l').checked, unidad_id: $('f-un') ? (+$('f-un').value || null) : (t ? t.unidad_id : null) };
           busy(this, true); var b = this;
           (t ? DB.from('aula_tareas').update(row).eq('id', t.id) : DB.from('aula_tareas').insert(Object.assign({ curso_id: c.id }, row))).then(function (r) {
             busy(b, false);
@@ -410,10 +568,11 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
       });
   }
 
-  function formMaterial(c) {
+  function formMaterial(c, U, uid) {
+    if (!U) { unidadesDe(c).then(function (L) { formMaterial(c, L, uid); }); return; }
     modal(mdHead('Subir material') +
       '<div class="tabs" id="fm-tipo"><button type="button" class="on" data-t="texto">📄 Texto</button><button type="button" data-t="archivo">📎 Archivo</button><button type="button" data-t="video">🎬 Video</button><button type="button" data-t="link">🔗 Enlace</button></div>' +
-      '<label class="f">Título<input class="in" id="fm-t" maxlength="120" placeholder="Ej. Clase 1: Fracciones"></label>' +
+      '<label class="f">Título<input class="in" id="fm-t" maxlength="120" placeholder="Ej. Clase 1: Fracciones"></label>' + selUnidad(U, uid) +
       '<label class="f" id="fm-cw">Contenido<textarea class="in" id="fm-c" maxlength="8000" placeholder="Escribe la clase, resumen o indicaciones"></textarea></label>' +
       '<label class="f hide" id="fm-uw"><span id="fm-ul">Enlace</span><input class="in" id="fm-u" type="url" placeholder="https://"></label>' +
       '<label class="f hide" id="fm-fw">Archivo (PDF, imagen, Word… hasta 20 MB)<input class="in" id="fm-f" type="file"></label>' +
@@ -439,7 +598,7 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
           busy(b, true);
           var up = f && tipo === 'archivo' ? subir('c' + c.id + '/m/' + Date.now() + '-' + nombreArchivo(f.name), f) : Promise.resolve(null);
           up.then(function (path) {
-            return DB.from('aula_materiales').insert({ curso_id: c.id, titulo: ti, tipo: tipo, contenido: co || null, url: (tipo === 'link' || tipo === 'video') ? u : null, archivo: path });
+            return DB.from('aula_materiales').insert({ curso_id: c.id, unidad_id: $('f-un') ? (+$('f-un').value || null) : null, titulo: ti, tipo: tipo, contenido: co || null, url: (tipo === 'link' || tipo === 'video') ? u : null, archivo: path });
           }).then(function (r) {
             if (r.error) throw r.error; close(); toast('Material publicado ✅'); ruta();
           }).catch(function () { $('fm-e').textContent = 'No se pudo subir. Intenta de nuevo.'; }).then(function () { busy(b, false); });
@@ -453,12 +612,14 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
   }
   VIEW.addEventListener('click', function (e) { var a = e.target.closest('[data-file]'); if (a) { e.preventDefault(); abrirArchivo(a.getAttribute('data-file')); } });
 
+
   function verMaterial(id) {
     VIEW.innerHTML = '<div class="empty">Cargando…</div>';
     DB.from('aula_materiales').select('*').eq('id', id).maybeSingle().then(function (r) {
       var m = r.data, c = m && cursoDe(m.curso_id); if (!m || !c) { location.hash = '#/'; return; }
+      if (ME.rol === 'alumno') DB.rpc('aula_ver', { p_material: m.id });
       var y = m.tipo === 'video' && ytId(m.url);
-      VIEW.innerHTML = '<div class="crumbs"><a href="#/">Inicio</a> › <a href="#/c/' + c.id + '/materiales">' + esc(c.nombre) + '</a> › <span>Material</span></div>' +
+      VIEW.innerHTML = '<div class="crumbs"><a href="#/cursos">Cursos</a> › <a href="#/c/' + c.id + '">' + esc(c.nombre) + '</a> › <span>Material</span></div>' +
         '<article class="card sec"><div class="sec-h"><h1>' + esc(m.titulo) + '</h1>' + (puedeEditar(c) ? '<button class="btn bad sm" id="m-x">Eliminar</button>' : '') + '</div><span class="muted small">' + fecha(m.creado) + '</span>' +
         (y ? '<iframe class="vid" src="https://www.youtube-nocookie.com/embed/' + y + '" allowfullscreen loading="lazy" title="Video"></iframe>' : '') +
         (m.contenido ? '<div class="mat-body">' + esc(m.contenido) + '</div>' : '') +
@@ -469,7 +630,7 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
         DB.from('aula_materiales').delete().eq('id', m.id).then(function (r) {
           if (r.error) { toast('No se pudo eliminar'); return; }
           if (m.archivo) DB.storage.from('aula').remove([m.archivo]);
-          toast('Material eliminado'); location.hash = '#/c/' + c.id + '/materiales';
+          toast('Material eliminado'); location.hash = '#/c/' + c.id;
         });
       };
     });
@@ -481,9 +642,9 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
     DB.from('aula_tareas').select('*').eq('id', id).maybeSingle().then(function (r) {
       var t = r.data, c = t && cursoDe(t.curso_id); if (!t || !c) { location.hash = '#/'; return; }
       var f = falta(t.vence);
-      VIEW.innerHTML = '<div class="crumbs"><a href="#/">Inicio</a> › <a href="#/c/' + c.id + '">' + esc(c.nombre) + '</a> › <span>Tarea</span></div>' +
+      VIEW.innerHTML = '<div class="crumbs"><a href="#/cursos">Cursos</a> › <a href="#/c/' + c.id + '">' + esc(c.nombre) + '</a> › <span>Tarea</span></div>' +
         '<article class="card sec"><div class="sec-h"><h1>' + esc(t.titulo) + '</h1>' + (puedeEditar(c) ? '<button class="btn sm" id="t-ed">✏️ Editar</button>' : '') + '</div>' +
-        '<div class="row"><span class="pill ' + f.c + '">⏰ ' + fecha(t.vence) + ' · ' + f.t + '</span><span class="pill">⭐ ' + t.puntos + ' puntos</span></div>' +
+        '<div class="row"><span class="pill ' + f.c + '">⏰ ' + fecha(t.vence) + ' · ' + f.t + '</span><span class="pill">⭐ ' + t.puntos + ' puntos</span>' + (t.tardias ? '' : '<span class="pill red">ⓘ Entregas tardías no permitidas</span>') + '</div>' +
         (t.descripcion ? '<div class="mat-body">' + esc(t.descripcion) + '</div>' : '') + '</article><section id="t-zona"></section>';
       if ($('t-ed')) $('t-ed').onclick = function () { formTarea(c, t); };
       if (ME.rol === 'alumno') zonaAlumno(t, c); else zonaProfe(t, c);
@@ -491,12 +652,18 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
   }
   function zonaAlumno(t, c) {
     DB.from('aula_entregas').select('*').eq('tarea_id', t.id).eq('alumno_id', ME.id).maybeSingle().then(function (r) {
-      var e = r.data, z = $('t-zona');
+      var e = r.data, z = $('t-zona'), cerrada = !t.tardias && new Date(t.vence) < new Date();
       if (e && e.nota != null) {
         z.innerHTML = '<div class="card sec"><div class="sec-h"><h2>Tu nota</h2>' + notaHtml(e.nota) + '</div>' +
           (e.comentario ? '<p style="margin:0"><b>Comentario del profesor:</b> ' + esc(e.comentario) + '</p>' : '') +
           '<p class="muted small" style="margin:0">Entregaste el ' + fecha(e.entregado) + '</p>' + (e.texto ? '<div class="mat-body">' + esc(e.texto) + '</div>' : '') +
           (e.archivo ? '<a class="btn sm" href="#" data-file="' + esc(e.archivo) + '">📎 Ver mi archivo</a>' : '') + '</div>';
+        return;
+      }
+      if (cerrada) {
+        z.innerHTML = '<div class="card sec"><div class="sec-h"><h2>' + (e ? 'Tu entrega ✅' : 'Entrega cerrada') + '</h2>' + (e ? '<span class="pill ok">Entregada ' + fecha(e.entregado) + '</span>' : '<span class="pill red">Venció</span>') + '</div>' +
+          (e ? (e.texto ? '<div class="mat-body">' + esc(e.texto) + '</div>' : '') + (e.archivo ? '<a class="btn sm" href="#" data-file="' + esc(e.archivo) + '">📎 Ver mi archivo</a>' : '') + '<p class="muted small" style="margin:0">Espera la nota de tu profesor.</p>'
+            : '<p style="margin:0">La fecha límite pasó y esta tarea no acepta entregas tardías. Si tuviste un problema, habla con tu profesor.</p>') + '</div>';
         return;
       }
       z.innerHTML = '<div class="card sec"><div class="sec-h"><h2>' + (e ? 'Tu entrega ✅' : 'Entregar') + '</h2>' + (e ? '<span class="pill ok">Entregada ' + fecha(e.entregado) + '</span>' : '') + '</div>' +
@@ -513,7 +680,7 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
         (fl ? subir('c' + c.id + '/e/' + ME.id + '/' + t.id + '-' + Date.now() + '-' + nombreArchivo(fl.name), fl) : Promise.resolve(null)).then(function (path) {
           return DB.rpc('aula_entregar', { p_tarea: t.id, p_texto: tx, p_archivo: path });
         }).then(function (r) {
-          if (r.error || r.data !== 'ok') throw new Error(r.data === 'ya_calificada' ? 'Tu profesor ya calificó esta tarea.' : 'No se pudo entregar. Intenta de nuevo.');
+          if (r.error || r.data !== 'ok') throw new Error(r.data === 'ya_calificada' ? 'Tu profesor ya calificó esta tarea.' : r.data === 'vencida' ? 'La fecha límite pasó y no se aceptan entregas tardías.' : 'No se pudo entregar. Intenta de nuevo.');
           toast('¡Tarea entregada! 🚀'); verTarea(t.id);
         }).catch(function (er) { $('e-err').textContent = er.message || 'No se pudo entregar. Intenta de nuevo.'; }).then(function () { busy(b, false); });
       };
@@ -563,6 +730,48 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
           var tds = ts.map(function (t) { var n = m[t.id + ':' + a.id]; if (n != null) { s += Number(n); k++; } return '<td>' + notaHtml(n) + '</td>'; }).join('');
           return '<tr><td><b>' + esc(a.nombre) + '</b></td>' + tds + '<td>' + (k ? notaHtml(Math.round(s / k * 10) / 10) : '<span class="muted">—</span>') + '</td></tr>';
         }).join('') + '</tbody></table></div>';
+    });
+  }
+
+  function prom(L) { var s = 0, k = 0; L.forEach(function (n) { if (n != null) { s += Number(n); k++; } }); return k ? Math.round(s / k * 10) / 10 : null; }
+  function filaNotas(ts) {
+    return ts.map(function (t) {
+      var e = (t.aula_entregas || [])[0];
+      return '<tr><td><a href="#/t/' + t.id + '">' + esc(t.titulo) + '</a><br><span class="small muted">' + fecha(t.vence) + '</span></td><td>' +
+        (e ? (e.nota != null ? '<span class="pill ok">Calificada</span>' : '<span class="pill sun">Por calificar</span>') : (new Date(t.vence) < new Date() ? '<span class="pill red">No entregó</span>' : '<span class="pill">Pendiente</span>')) +
+        '</td><td>' + notaHtml(e ? e.nota : null) + '</td></tr>';
+    }).join('');
+  }
+  function misNotasCurso(c, body) {
+    DB.from('aula_tareas').select('id,titulo,vence,aula_entregas(nota)').eq('curso_id', c.id).order('vence').then(function (r) {
+      var ts = r.data || [];
+      if (!ts.length) { body.innerHTML = '<div class="empty"><b>Aún no hay tareas</b>Tus notas aparecerán aquí.</div>'; return; }
+      var p = prom(ts.map(function (t) { var e = (t.aula_entregas || [])[0]; return e ? e.nota : null; }));
+      body.innerHTML = '<div class="card"><div class="sec-h" style="margin-bottom:6px"><h2>Mis notas</h2><span>Promedio ' + notaHtml(p) + '</span></div><table class="t"><thead><tr><th>Tarea</th><th>Estado</th><th>Nota</th></tr></thead><tbody>' + filaNotas(ts) + '</tbody></table></div>';
+    });
+  }
+  function verCalificaciones() {
+    VIEW.innerHTML = '<div class="hello"><h1>' + (ME.rol === 'alumno' ? 'Mis calificaciones' : 'Calificaciones') + '</h1></div><div id="cal-b"><div class="empty">Cargando…</div></div>';
+    var b = $('cal-b'), ids = CURSOS.map(function (c) { return c.id; });
+    if (!ids.length) { b.innerHTML = '<div class="empty"><b>Sin cursos todavía</b></div>'; return; }
+    if (ME.rol !== 'alumno') {
+      var mios = CURSOS.filter(puedeEditar);
+      b.innerHTML = '<p class="muted" style="margin:0 0 10px">Elige un curso para ver el registro de notas de sus alumnos.</p><div class="list">' + mios.map(function (c) {
+        return '<button class="it" data-go="#/c/' + c.id + '/notas"><span class="ico" style="--c:' + esc(c.color) + '33">' + esc(c.icono) + '</span><span class="tx"><b>' + esc(c.nombre) + '</b><span>' + salon(c.grado, c.seccion) + '</span></span><span class="pill">📊 Ver notas</span></button>';
+      }).join('') + '</div>';
+      return;
+    }
+    DB.from('aula_tareas').select('id,titulo,vence,curso_id,aula_entregas(nota)').in('curso_id', ids).order('vence').then(function (r) {
+      var ts = r.data || [], todas = [];
+      var html = '<div class="notas-g">' + CURSOS.map(function (c) {
+        var mis = ts.filter(function (t) { return t.curso_id === c.id; });
+        var ns = mis.map(function (t) { var e = (t.aula_entregas || [])[0]; return e ? e.nota : null; }), p = prom(ns);
+        if (p != null) todas.push(p);
+        return '<details class="card nc"><summary><span class="ico" style="--c:' + esc(c.color) + '33">' + esc(c.icono) + '</span><span class="tx"><b>' + esc(c.nombre) + '</b><span class="small muted">' + ns.filter(function (n) { return n != null; }).length + ' de ' + mis.length + ' calificadas</span></span>' + notaHtml(p) + '</summary>' +
+          (mis.length ? '<table class="t"><thead><tr><th>Tarea</th><th>Estado</th><th>Nota</th></tr></thead><tbody>' + filaNotas(mis) + '</tbody></table>' : '<p class="muted small">Aún no hay tareas en este curso.</p>') + '</details>';
+      }).join('') + '</div>';
+      var pg = prom(todas);
+      b.innerHTML = '<div class="card big-p"><span class="muted">Promedio general</span>' + (pg != null ? '<span class="nota ' + (pg < 11 ? 'lo' : pg >= 17 ? 'hi' : '') + '" style="font-size:44px">' + pg + '</span>' : '<span class="muted">Aún sin notas</span>') + '</div>' + html;
     });
   }
 
