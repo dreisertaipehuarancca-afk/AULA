@@ -189,6 +189,16 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
   .un-ic { width: 52px; height: 52px; font-size: 24px; }
 }
 @media print { .side, .panel { display: none !important; } .shell { display: block; } }
+.demo-cta { display: grid; gap: 8px; justify-items: center; padding-top: 14px; border-top: 1.5px dashed var(--line); font-size: 13px; color: var(--muted); font-weight: 600; }
+#demobar { position: sticky; top: 0; z-index: 25; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 18px; background: var(--accent); color: #fff; font-size: 13px; }
+#demobar .dm-t { opacity: .9; } #demobar .dm-v { margin-left: auto; font-weight: 700; }
+#demobar .dm-r { display: inline-flex; background: rgba(0,0,0,.15); border-radius: 99px; padding: 3px; gap: 2px; }
+#demobar button { border: 0; background: none; color: #fff; font-weight: 700; padding: 5px 12px; border-radius: 99px; cursor: pointer; }
+#demobar button.on { background: #fff; color: var(--ink); }
+#demobar a { color: #fff; font-weight: 700; }
+body.demo header.top { top: 37px; } body.demo .panel { top: 123px; }
+@media (min-width: 761px) { body.demo .side { top: 107px; } }
+@media (max-width: 760px) { #demobar { position: static; } #demobar .dm-t { display: none; } #demobar .dm-v { margin-left: 0; } body.demo header.top { top: 0; } }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-weight: 700; opacity: 0; transition: .2s; z-index: 80; pointer-events: none; max-width: 90vw; }
 #toast.on { opacity: 1; transform: translateX(-50%); }
 
@@ -216,10 +226,12 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
     <div class="err" id="lg-err"></div>
     <button class="btn pri" id="lg-btn" type="submit">Entrar</button>
     <p class="muted small" id="lg-help" style="margin:0;text-align:center">¿Olvidaste tu contraseña? Pídele una nueva a la dirección.</p>
+    <div class="demo-cta"><span>¿Solo quieres conocer el Aula?</span><button class="btn sm" type="button" id="ver-demo">👀 Ver demo sin cuenta</button></div>
   </form>
 </section>
 
 <div id="app" class="hide">
+  <div id="demobar" class="hide"><b>👀 Modo demo</b><span class="dm-t">Colegio de ejemplo · nada se guarda</span><span class="dm-v">Ver como:</span><span class="dm-r"><button data-demo="alumno">🎒 Alumno</button><button data-demo="profesor">🧑‍🏫 Profesor</button><button data-demo="director">⚙️ Director</button></span><a href="/">Salir</a></div>
   <header class="top"><div class="topin">
     <a href="#/" class="brand" style="text-decoration:none;color:inherit"><div class="mark">A</div><b>Aula</b></a>
     <div class="sp"></div>
@@ -319,7 +331,23 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
       return arrancar();
     }).catch(function (er) { $('lg-err').textContent = er.message; }).then(function () { busy(b, false); });
   });
-  $('salir').addEventListener('click', function () { DB.auth.signOut().then(function () { location.hash = ''; location.reload(); }); });
+  $('salir').addEventListener('click', function () { if (DB.demo) { location.href = '/'; return; } DB.auth.signOut().then(function () { location.hash = ''; location.reload(); }); });
+
+  /* ---------- modo demo (colegio de ejemplo en memoria) ---------- */
+  function iniciarDemo(rol) {
+    function go() {
+      DB = window.AULA_DEMO.cliente(window.AULA_DEMO.ROLES[rol]);
+      document.body.classList.add('demo'); $('demobar').classList.remove('hide');
+      document.querySelectorAll('[data-demo]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-demo') === rol); });
+      if (location.hash && location.hash !== '#/') history.replaceState(null, '', location.pathname + location.search + '#/');
+      arrancar();
+    }
+    if (window.AULA_DEMO) return go();
+    var sc = document.createElement('script'); sc.src = 'demo.js?v=1'; sc.onload = go; sc.onerror = function () { toast('No se pudo abrir el demo. Revisa tu conexión.'); };
+    document.head.appendChild(sc);
+  }
+  $('ver-demo').addEventListener('click', function () { var b = this; busy(b, true); history.replaceState(null, '', '/?demo'); iniciarDemo('alumno'); });
+  $('demobar').addEventListener('click', function (e) { var b = e.target.closest('[data-demo]'); if (b) iniciarDemo(b.getAttribute('data-demo')); });
 
   function arrancar() {
     return DB.auth.getUser().then(function (u) {
@@ -907,7 +935,8 @@ table.t th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; 
   }
 
   /* ---------- inicio de la app ---------- */
-  DB.auth.getSession().then(function (s) { if (s.data && s.data.session) arrancar(); else showLogin(); });
+  if (/[?&]demo\b/.test(location.search)) iniciarDemo('alumno');
+  else DB.auth.getSession().then(function (s) { if (s.data && s.data.session) arrancar(); else showLogin(); });
 })();
 </script>
 </body>
