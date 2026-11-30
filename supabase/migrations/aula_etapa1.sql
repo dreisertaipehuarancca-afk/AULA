@@ -176,3 +176,6 @@ create policy aula_subir on storage.objects for insert to authenticated with che
         and aula_mi_rol() = 'alumno' and aula_ve_curso(aula_cid(name)))));
 create policy aula_borrar on storage.objects for delete to authenticated using (
   bucket_id = 'aula' and owner_id = auth.uid()::text);
+
+-- El servidor (función aula-cuentas) necesita leer y escribir perfiles
+grant select, insert, update, delete on public.aula_perfiles, public.aula_cursos, public.aula_materiales, public.aula_tareas, public.aula_entregas to service_role;
