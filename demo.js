@@ -18,12 +18,12 @@
   // Personas
   T.aula_perfiles.push({ id: 'dir', rol: 'director', nombre: 'Directora Demo', usuario: 'direccion' });
   var MATERIAS = [
-    ['Matemática', '📐', '#5b5bd6', 'Rosa Medina Paz', [['Ecuaciones de primer grado', 'Qué es una ecuación y cómo despejar la incógnita paso a paso.'], ['Proporcionalidad', 'Magnitudes directa e inversamente proporcionales en la vida diaria.']]],
-    ['Comunicación', '📖', '#ff6a4d', 'Jorge Quispe Lazo', [['El texto narrativo', 'Inicio, nudo y desenlace: cómo se arma una buena historia.'], ['Comprensión lectora', 'Estrategias para encontrar la idea principal y hacer inferencias.']]],
-    ['Ciencia y Tecnología', '🧪', '#2bb38a', 'Milagros Paredes Inga', [['El ciclo del agua', 'Evaporación, condensación y precipitación en nuestro entorno.'], ['La célula', 'Partes de la célula y sus funciones.']]],
-    ['Ciencias Sociales', '🌎', '#e08a1e', 'Carlos Vargas Soto', [['El Perú prehispánico', 'Culturas que florecieron antes de los incas.'], ['Geografía del Perú', 'Costa, sierra y selva: regiones y recursos.']]],
-    ['Inglés', '🗣️', '#4d7cff', 'Patricia León Ríos', [['Daily routines', 'Present simple to talk about what we do every day.'], ['My town', 'Places in town and giving directions.']]],
-    ['Arte y Cultura', '🎨', '#b05bd6', 'Luis Cárdenas Tapia', [['Color y emoción', 'Colores cálidos y fríos y lo que transmiten.'], ['Arte peruano', 'Retablos, cerámica y textiles de nuestras regiones.']]]
+    ['Matemática', '📐', '#3B5BDB', 'Rosa Medina Paz', [['Ecuaciones de primer grado', 'Qué es una ecuación y cómo despejar la incógnita paso a paso.'], ['Proporcionalidad', 'Magnitudes directa e inversamente proporcionales en la vida diaria.']]],
+    ['Comunicación', '📖', '#C2410C', 'Jorge Quispe Lazo', [['El texto narrativo', 'Inicio, nudo y desenlace: cómo se arma una buena historia.'], ['Comprensión lectora', 'Estrategias para encontrar la idea principal y hacer inferencias.']]],
+    ['Ciencia y Tecnología', '🧪', '#0F766E', 'Milagros Paredes Inga', [['El ciclo del agua', 'Evaporación, condensación y precipitación en nuestro entorno.'], ['La célula', 'Partes de la célula y sus funciones.']]],
+    ['Ciencias Sociales', '🌎', '#A16207', 'Carlos Vargas Soto', [['El Perú prehispánico', 'Culturas que florecieron antes de los incas.'], ['Geografía del Perú', 'Costa, sierra y selva: regiones y recursos.']]],
+    ['Inglés', '🗣️', '#4338CA', 'Patricia León Ríos', [['Daily routines', 'Present simple to talk about what we do every day.'], ['My town', 'Places in town and giving directions.']]],
+    ['Arte y Cultura', '🎨', '#9D174D', 'Luis Cárdenas Tapia', [['Color y emoción', 'Colores cálidos y fríos y lo que transmiten.'], ['Arte peruano', 'Retablos, cerámica y textiles de nuestras regiones.']]]
   ];
   MATERIAS.forEach(function (m, i) { T.aula_perfiles.push({ id: 'p' + i, rol: 'profesor', nombre: m[3], usuario: slug(m[3]) }); });
   var SALONES = [[1, 'A'], [2, 'A'], [3, 'A'], [4, 'A'], [5, 'A']], usados = {};
